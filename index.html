@@ -34,7 +34,7 @@
   }
 
   /* === SLIDE ENGINE === */
-  #presentation { position:relative; width:100vw; height:100vh; overflow:hidden; }
+  #presentation { position:relative; z-index:1; width:100vw; height:100vh; overflow:hidden; }
   .slide {
     position:absolute; top:0; left:0; width:100%; height:100%;
     display:flex; flex-direction:column; justify-content:space-between; gap:24px;
@@ -75,12 +75,14 @@
   .slide-intro { font-size:18px; color:darkgrey; line-height:1.6; max-width:760px; }
 
   /* === CARDS === */
-  .card { background:var(--surface); border:1px solid var(--surface-border); border-radius:12px; padding:24px; transition:transform .2s ease,border-color .2s ease; cursor:default; display:flex; flex-direction:column; }
+  .card { background:var(--surface); border:1px solid var(--surface-border); border-radius:12px; padding:16px 18px; transition:transform .2s ease,border-color .2s ease; cursor:default; display:flex; flex-direction:column; }
   .card:hover { transform:translateY(-3px); border-color:rgba(255,126,255,.3); }
   .card-eyebrow { font-size:12px; font-weight:500; letter-spacing:2px; text-transform:uppercase; color:var(--accent); margin-bottom:10px; }
-  .card-title { font-size:19px; font-weight:500; color:var(--text); margin-bottom:8px; line-height:1.4; }
-  .card-body { font-size:17px; color:darkgrey; line-height:1.65; }
-  .cards-2 { display:grid; grid-template-columns:repeat(2,1fr); gap:18px; align-items:stretch; }
+  .card-title { font-size:16px; font-weight:500; color:var(--text); margin-bottom:6px; line-height:1.4; }
+  .card-body { font-size:14px; color:darkgrey; line-height:1.55; }
+  .cards-2 { display:grid; grid-template-columns:repeat(2,1fr); gap:14px; align-items:stretch; margin-top:28px; }
+  .icon-badge { width:32px; height:32px; border-radius:9px; background:rgba(255,126,255,.08); border:1px solid rgba(255,126,255,.25); display:flex; align-items:center; justify-content:center; margin-bottom:10px; flex-shrink:0; }
+  .icon-badge svg { width:16px; height:16px; stroke:var(--accent); fill:none; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
 
   /* === ACCENT LINE === */
   .accent-line { font-family:var(--font-title); font-style:italic; font-size:22px; color:var(--accent); border-left:2px solid var(--accent); padding-left:16px; line-height:1.4; }
@@ -105,9 +107,17 @@
   }
 
   /* === SLIDE 01: PORTADA === */
-  .cover-video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  /* Video + tint live outside the scaled #presentation stage so they always
+     cover the real viewport edge-to-edge, with no letterboxing from scale-to-fit. */
+  .cover-bg-video, .cover-bg-tint {
+    position:fixed; inset:0; width:100vw; height:100vh;
+    z-index:0; opacity:0; pointer-events:none; transition:opacity .5s ease;
+  }
+  .cover-bg-video.is-visible, .cover-bg-tint.is-visible { opacity:1; }
+  .cover-bg-video { object-fit:cover; }
+  .cover-bg-tint { background:rgba(8,8,8,.62); }
   .cover-overlay {
-    position:absolute; inset:0; background:rgba(8,8,8,.62);
+    position:absolute; inset:0;
     display:flex; flex-direction:column; justify-content:space-between;
     padding:var(--slide-pad-y) var(--slide-pad-x);
   }
@@ -157,10 +167,15 @@
   .mini-card-cold.span2 { grid-column:span 2; }
 
   /* === SLIDE 07: OBSERVABILIDAD === */
-  .impact-card { border:1px solid rgba(255,126,255,.3); background:rgba(255,126,255,.06); border-radius:16px; padding:40px 56px; display:inline-flex; flex-direction:column; gap:8px; align-self:center; }
-  .impact-card-label { font-size:12px; font-weight:600; letter-spacing:2px; text-transform:uppercase; color:var(--accent); }
-  .impact-card-title { font-family:var(--font-title); font-size:28px; }
   .accent-line-big { font-size:28px; max-width:760px; align-self:center; text-align:left; }
+  .dash-panel { border:1px solid var(--surface-border); border-radius:14px; overflow:hidden; background:#0f0f0f; width:100%; max-width:640px; align-self:center; }
+  .dash-bar { display:flex; align-items:center; gap:6px; padding:10px 16px; background:rgba(255,255,255,.03); border-bottom:1px solid var(--surface-border); }
+  .dash-dot { width:8px; height:8px; border-radius:50%; background:rgba(255,255,255,.15); }
+  .dash-bar-label { margin-left:8px; font-size:11px; color:darkgrey; }
+  .dash-body { padding:28px 32px; display:flex; gap:32px; justify-content:center; align-items:flex-start; }
+  .ring-tile { display:flex; flex-direction:column; align-items:center; gap:10px; }
+  .ring-tile svg { transform:rotate(-90deg); }
+  .ring-label { font-size:13px; color:#ccc; font-weight:500; }
 
   /* === SLIDE 08: PULSE === */
   .pulse-teaser {
@@ -183,16 +198,15 @@
   .check-icon { font-size:20px; color:var(--accent); flex-shrink:0; line-height:1.4; }
   .checklist-title { font-size:18px; font-weight:500; color:var(--text); margin-bottom:4px; }
   .checklist-body { font-size:15px; color:darkgrey; line-height:1.5; }
-  .closing-line { font-family:var(--font-title); font-size:clamp(26px,3.6vw,40px); line-height:1.25; color:var(--text); margin-top:8px; }
-  .closing-line em { font-style:italic; color:var(--accent); }
 </style>
 </head>
 <body>
+  <video id="cover-bg-video" class="cover-bg-video" autoplay muted loop playsinline>
+    <source src="vídeo-portada.mp4" type="video/mp4">
+  </video>
+  <div id="cover-bg-tint" class="cover-bg-tint"></div>
   <div id="presentation">
     <div class="slide" id="slide-01" style="padding:0;overflow:hidden;">
-      <video class="cover-video" autoplay muted loop playsinline>
-        <source src="vídeo-portada.mp4" type="video/mp4">
-      </video>
       <div class="cover-overlay">
         <div class="wam-logo" data-a>
           <div class="wam-bar"></div>
@@ -205,7 +219,6 @@
         </div>
         <div class="slide-footer" data-a>
           <span class="slide-num">Enric Mora · Dirección de Innovación</span>
-          <span class="slide-num">01 / 09</span>
         </div>
       </div>
     </div>
@@ -311,10 +324,22 @@
       </div>
       <div class="content-body">
         <div class="cards-2" data-a>
-          <div class="card"><div class="card-eyebrow">1</div><div class="card-title">Hub de funcionalidades</div><div class="card-body">Punto único que reúne las capacidades de innovación.</div></div>
-          <div class="card"><div class="card-eyebrow">2</div><div class="card-title">Agente de recomendación de compras</div><div class="card-body">Recomendación conversacional para el cliente.</div></div>
-          <div class="card"><div class="card-eyebrow">3</div><div class="card-title">Try-on para agentes y web</div><div class="card-body">Prueba virtual de producto en agente y en la web.</div></div>
-          <div class="card"><div class="card-eyebrow">4</div><div class="card-title">Agente de ventas para Commerce Cloud</div><div class="card-body">Venta asistida integrada en Commerce Cloud.</div></div>
+          <div class="card">
+            <div class="icon-badge"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="5" cy="5" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="M9.5 10.5L6.5 6.5M14.5 10.5l3-4M9.5 13.5l-3 4M14.5 13.5l3 4"/></svg></div>
+            <div class="card-eyebrow">1</div><div class="card-title">Hub de funcionalidades</div><div class="card-body">Punto único que reúne las capacidades de innovación.</div>
+          </div>
+          <div class="card">
+            <div class="icon-badge"><svg viewBox="0 0 24 24"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/><path d="M9 12l1.5 1.5L15 9"/></svg></div>
+            <div class="card-eyebrow">2</div><div class="card-title">Agente de recomendación de compras</div><div class="card-body">Recomendación conversacional para el cliente.</div>
+          </div>
+          <div class="card">
+            <div class="icon-badge"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5"/></svg></div>
+            <div class="card-eyebrow">3</div><div class="card-title">Try-on para agentes y web</div><div class="card-body">Prueba virtual de producto en agente y en la web.</div>
+          </div>
+          <div class="card">
+            <div class="icon-badge"><svg viewBox="0 0 24 24"><path d="M3 6h2l2.5 11h9L19 9H7"/><circle cx="9.5" cy="19.5" r="1.2"/><circle cx="16.5" cy="19.5" r="1.2"/></svg></div>
+            <div class="card-eyebrow">4</div><div class="card-title">Agente de ventas para Commerce Cloud</div><div class="card-body">Venta asistida integrada en Commerce Cloud.</div>
+          </div>
         </div>
         <div class="accent-line" data-a>"Objetivo: los cuatro al 100% de disponibilidad para septiembre."</div>
       </div>
@@ -330,10 +355,22 @@
       </div>
       <div class="content-body">
         <div class="cards-2" data-a>
-          <div class="card"><div class="card-title">Sira &amp; Diana</div><div class="card-body">Consultas sobre documentación corporativa en Slack y otras plataformas.</div></div>
-          <div class="card"><div class="card-title">Enric</div><div class="card-body">Gestión de agendas.</div></div>
-          <div class="card"><div class="card-title">Enric v2</div><div class="card-body">Avatares sintéticos.</div></div>
-          <div class="card"><div class="card-title">Anna</div><div class="card-body">Interfaces visuales a medida para agentes.</div></div>
+          <div class="card">
+            <div class="icon-badge"><svg viewBox="0 0 24 24"><path d="M4 5h16v10H9l-4 4V5z"/><path d="M8 9h8M8 12h5"/></svg></div>
+            <div class="card-title">Sira &amp; Diana</div><div class="card-body">Consultas sobre documentación corporativa en Slack y otras plataformas.</div>
+          </div>
+          <div class="card">
+            <div class="icon-badge"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 9h16M8 3v4M16 3v4"/></svg></div>
+            <div class="card-title">Enric</div><div class="card-body">Gestión de agendas.</div>
+          </div>
+          <div class="card">
+            <div class="icon-badge"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1.5-4 4-6 7-6s5.5 2 7 6"/></svg></div>
+            <div class="card-title">Enric v2</div><div class="card-body">Avatares sintéticos.</div>
+          </div>
+          <div class="card">
+            <div class="icon-badge"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 9h16M9 9v11"/></svg></div>
+            <div class="card-title">Anna</div><div class="card-body">Interfaces visuales a medida para agentes.</div>
+          </div>
         </div>
         <div class="accent-line" data-a>"Estandarizamos el código de proyectos ya probados para paquetizarlos: vendemos IP e impacto, no horas."</div>
       </div>
@@ -349,9 +386,22 @@
       </div>
       <div class="content-body content-body-centered">
         <p class="slide-intro" data-a>Estamos construyendo un módulo de observabilidad para ver cómo impactan nuestras soluciones en cada cliente.</p>
-        <div class="impact-card" data-a>
-          <div class="impact-card-label">Impacto en cliente</div>
-          <div class="impact-card-title">Adopción · uso · resultado, por cuenta</div>
+        <div class="dash-panel" data-a>
+          <div class="dash-bar"><span class="dash-dot"></span><span class="dash-dot"></span><span class="dash-dot"></span><span class="dash-bar-label">Panel de observabilidad · vista previa</span></div>
+          <div class="dash-body">
+            <div class="ring-tile">
+              <svg width="72" height="72" viewBox="0 0 72 72"><circle cx="36" cy="36" r="30" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="7"/><circle cx="36" cy="36" r="30" fill="none" stroke="var(--accent)" stroke-width="7" stroke-linecap="round" stroke-dasharray="188.5" stroke-dashoffset="56"/></svg>
+              <div class="ring-label">Adopción</div>
+            </div>
+            <div class="ring-tile">
+              <svg width="72" height="72" viewBox="0 0 72 72"><circle cx="36" cy="36" r="30" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="7"/><circle cx="36" cy="36" r="30" fill="none" stroke="var(--accent)" stroke-width="7" stroke-linecap="round" stroke-dasharray="188.5" stroke-dashoffset="85"/></svg>
+              <div class="ring-label">Uso</div>
+            </div>
+            <div class="ring-tile">
+              <svg width="72" height="72" viewBox="0 0 72 72"><circle cx="36" cy="36" r="30" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="7"/><circle cx="36" cy="36" r="30" fill="none" stroke="var(--accent)" stroke-width="7" stroke-linecap="round" stroke-dasharray="188.5" stroke-dashoffset="113"/></svg>
+              <div class="ring-label">Resultado</div>
+            </div>
+          </div>
         </div>
         <div class="accent-line accent-line-big" data-a>"Cierra el círculo del modelo: si medimos el impacto, podemos venderlo — y demostrar valor cuenta a cuenta."</div>
       </div>
@@ -389,7 +439,7 @@
           <div class="checklist-item"><span class="check-icon">✓</span><div><div class="checklist-title">Accelerators listos</div><div class="checklist-body">Sira &amp; Diana, Enric, Enric v2 y Anna, paquetizados.</div></div></div>
           <div class="checklist-item"><span class="check-icon">✓</span><div><div class="checklist-title">Impacto medido</div><div class="checklist-body">Observabilidad activa cuenta a cuenta.</div></div></div>
         </div>
-        <div class="closing-line" data-a>Innovación ya no es una promesa. <em>Está rodando.</em></div>
+        <div class="accent-line" data-a>"Innovación ya no es una promesa. Está rodando."</div>
       </div>
       <div class="slide-footer" data-a>
         <div class="slide-num">09 / 09</div>
@@ -410,6 +460,12 @@
 
     function updateProgress() {
       getDots().forEach((d, i) => d.classList.toggle('is-active', i === currentIndex));
+    }
+
+    function updateCoverBg() {
+      const isCover = currentIndex === 0;
+      document.getElementById('cover-bg-video').classList.toggle('is-visible', isCover);
+      document.getElementById('cover-bg-tint').classList.toggle('is-visible', isCover);
     }
 
     function goToSlide(targetIndex, direction) {
@@ -454,6 +510,7 @@
       }
       currentIndex = targetIndex;
       updateProgress();
+      updateCoverBg();
     }
 
     const goNext = () => goToSlide(currentIndex + 1, 1);
@@ -512,6 +569,7 @@
         else { gsap.set(s, { opacity:0, xPercent:100 }); }
       });
       updateProgress();
+      updateCoverBg();
       document.fonts.ready.then(() => {
         const els = slides[0] ? slides[0].querySelectorAll('[data-a]') : [];
         if (els.length) gsap.fromTo(els, { opacity:0 }, { opacity:1, duration:0.45, stagger:0.12, ease:'power2.out', clearProps:'opacity' });
