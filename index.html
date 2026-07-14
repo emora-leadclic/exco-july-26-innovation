@@ -103,12 +103,42 @@
     :root { --slide-pad-x:20px; --slide-pad-y:24px; }
     .nav-hint { display:none; }
   }
+
+  /* === SLIDE 01: PORTADA === */
+  .cover-video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .cover-overlay {
+    position:absolute; inset:0; background:rgba(8,8,8,.62);
+    display:flex; flex-direction:column; justify-content:space-between;
+    padding:var(--slide-pad-y) var(--slide-pad-x);
+  }
+  .cover-copy { max-width:640px; }
+  .cover-eyebrow { font-size:13px; font-weight:500; letter-spacing:3px; text-transform:uppercase; color:var(--accent); margin-bottom:20px; }
+  .cover-title { font-family:var(--font-title); font-size:clamp(40px,6.5vw,80px); font-weight:400; line-height:1.05; letter-spacing:-1px; }
+  .cover-title em { font-style:italic; color:var(--accent); }
+  .cover-sub { font-size:18px; color:#ccc; margin-top:20px; line-height:1.5; max-width:520px; }
 </style>
 </head>
 <body>
   <div id="presentation">
     <div class="slide" id="slide-01" style="padding:0;overflow:hidden;">
-      <!-- SLIDE-01-CONTENT -->
+      <video class="cover-video" autoplay muted loop playsinline>
+        <source src="vídeo-portada.mp4" type="video/mp4">
+      </video>
+      <div class="cover-overlay">
+        <div class="wam-logo" data-a>
+          <div class="wam-bar"></div>
+          <div class="wam-wordmark">WAM</div>
+        </div>
+        <div class="cover-copy">
+          <div class="cover-eyebrow" data-a>Comité Ejecutivo · Julio 2026</div>
+          <div class="cover-title" data-a>Innovación, <em>a toda máquina</em></div>
+          <div class="cover-sub" data-a>De poner en marcha el equipo a operar como motor de la compañía: dónde está WAM Innovation hoy.</div>
+        </div>
+        <div class="slide-footer" data-a>
+          <span class="slide-num">Enric Mora · Dirección de Innovación</span>
+          <span class="slide-num">01 / 09</span>
+        </div>
+      </div>
     </div>
     <div class="slide" id="slide-02">
       <!-- SLIDE-02-CONTENT -->
