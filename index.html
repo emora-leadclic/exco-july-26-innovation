@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WAM Innovation — Comité Ejecutivo, Julio 2026</title>
+<style>
+  /* === FONTS === */
+  @font-face { font-family:'TiemposFine'; src:url('fonts/TiemposFine-Regular.woff2') format('woff2'); font-weight:400; font-style:normal; font-display:swap; }
+  @font-face { font-family:'TiemposFine'; src:url('fonts/TiemposFine-Italic.woff2') format('woff2'); font-weight:400; font-style:italic; font-display:swap; }
+  @font-face { font-family:'Inter'; src:url('fonts/Inter-Regular.woff2') format('woff2'); font-weight:400; font-style:normal; font-display:swap; }
+  @font-face { font-family:'Inter'; src:url('fonts/Inter-Medium.woff2') format('woff2'); font-weight:500; font-style:normal; font-display:swap; }
+
+  /* === VARIABLES === */
+  :root {
+    --bg: #080808;
+    --text: #ffffff;
+    --text-muted: #555555;
+    --accent: #FF7EFF;
+    --surface: rgba(255,255,255,0.03);
+    --surface-border: rgba(255,255,255,0.07);
+    --font-title: 'TiemposFine', Georgia, serif;
+    --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+    --slide-pad-x: 72px;
+    --slide-pad-y: 52px;
+  }
+
+  /* === RESET === */
+  *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+  html, body {
+    width:100%; height:100%; overflow:hidden;
+    background:var(--bg); color:var(--text); font-family:var(--font-body);
+    -webkit-font-smoothing:antialiased;
+  }
+
+  /* === SLIDE ENGINE === */
+  #presentation { position:relative; width:100vw; height:100vh; overflow:hidden; }
+  .slide {
+    position:absolute; top:0; left:0; width:100%; height:100%;
+    display:flex; flex-direction:column; justify-content:space-between; gap:24px;
+    padding:var(--slide-pad-y) var(--slide-pad-x);
+    opacity:0; pointer-events:none; will-change:transform, opacity;
+  }
+  .slide.is-active { pointer-events:auto; }
+
+  /* === PROGRESS === */
+  #progress { position:fixed; bottom:28px; left:50%; transform:translateX(-50%); display:flex; gap:7px; align-items:center; z-index:200; }
+  .dot { border-radius:50%; background:#222; transition:width .3s,height .3s,background .3s,box-shadow .3s; cursor:pointer; width:6px; height:6px; }
+  .dot.is-active { width:8px; height:8px; background:var(--accent); box-shadow:0 0 8px rgba(255,126,255,.6); }
+
+  /* === WAM LOGO === */
+  .wam-logo { display:flex; align-items:center; gap:10px; }
+  .wam-bar { width:4px; height:24px; background:var(--accent); border-radius:2px; }
+  .wam-wordmark { font-family:var(--font-body); font-weight:500; font-size:12px; letter-spacing:4px; }
+
+  /* === SECTION TAG === */
+  .section-tag { font-size:12px; font-weight:500; letter-spacing:3px; text-transform:uppercase; color:var(--accent); display:flex; align-items:center; gap:12px; }
+  .section-tag::before { content:''; display:block; width:24px; height:2px; background:var(--accent); border-radius:1px; flex-shrink:0; }
+
+  /* === SLIDE TITLE === */
+  .slide-title { font-family:var(--font-title); font-size:clamp(30px,4.3vw,62px); font-weight:400; line-height:1.1; letter-spacing:-0.5px; color:var(--text); }
+  .slide-title em { font-style:italic; color:var(--accent); }
+
+  /* === SLIDE FOOTER === */
+  .slide-footer { display:flex; align-items:center; justify-content:space-between; padding-bottom:8px; }
+  .slide-num { font-size:11px; color:darkgrey; letter-spacing:1px; font-variant-numeric:tabular-nums; }
+  .nav-hint { display:flex; align-items:center; gap:6px; }
+  .nav-key { background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.1); border-radius:4px; padding:2px 8px; font-size:10px; color:#333; cursor:pointer; user-select:none; transition:background .15s,color .15s; }
+  .nav-key:hover { background:rgba(255,255,255,.10); color:var(--text); }
+
+  /* === CONTENT WRAPPERS === */
+  .content-top { display:flex; flex-direction:column; gap:20px; }
+  .content-body { flex:1; min-height:0; overflow:hidden; display:flex; flex-direction:column; justify-content:center; gap:24px; }
+  .content-body-centered { align-items:center; text-align:center; }
+  .slide-intro { font-size:18px; color:darkgrey; line-height:1.6; max-width:760px; }
+
+  /* === CARDS === */
+  .card { background:var(--surface); border:1px solid var(--surface-border); border-radius:12px; padding:24px; transition:transform .2s ease,border-color .2s ease; cursor:default; display:flex; flex-direction:column; }
+  .card:hover { transform:translateY(-3px); border-color:rgba(255,126,255,.3); }
+  .card-eyebrow { font-size:12px; font-weight:500; letter-spacing:2px; text-transform:uppercase; color:var(--accent); margin-bottom:10px; }
+  .card-title { font-size:19px; font-weight:500; color:var(--text); margin-bottom:8px; line-height:1.4; }
+  .card-body { font-size:17px; color:darkgrey; line-height:1.65; }
+  .cards-2 { display:grid; grid-template-columns:repeat(2,1fr); gap:18px; align-items:stretch; }
+
+  /* === ACCENT LINE === */
+  .accent-line { font-family:var(--font-title); font-style:italic; font-size:22px; color:var(--accent); border-left:2px solid var(--accent); padding-left:16px; line-height:1.4; }
+
+  /* === SETUP STEPS === */
+  .setup-steps { display:flex; flex-direction:column; gap:16px; }
+  .setup-step { display:flex; align-items:flex-start; gap:20px; background:var(--surface); border:1px solid var(--surface-border); border-radius:12px; padding:20px 24px; transition:border-color .2s; }
+  .setup-step:hover { border-color:rgba(255,126,255,.3); }
+  .step-num { font-family:var(--font-title); font-style:italic; font-size:32px; color:var(--accent); line-height:1; flex-shrink:0; width:32px; }
+  .step-content-title { font-size:19px; font-weight:500; color:var(--text); margin-bottom:6px; }
+  .step-content-body { font-size:16px; color:darkgrey; line-height:1.6; }
+
+  /* === RESPONSIVE === */
+  @media (max-width:768px) {
+    :root { --slide-pad-x:28px; --slide-pad-y:32px; }
+    .cards-2 { grid-template-columns:1fr !important; gap:12px; }
+    #progress { bottom:16px; }
+  }
+  @media (max-width:480px) {
+    :root { --slide-pad-x:20px; --slide-pad-y:24px; }
+    .nav-hint { display:none; }
+  }
+</style>
+</head>
+<body>
+  <div id="presentation">
+    <div class="slide" id="slide-01" style="padding:0;overflow:hidden;">
+      <!-- SLIDE-01-CONTENT -->
+    </div>
+    <div class="slide" id="slide-02">
+      <!-- SLIDE-02-CONTENT -->
+    </div>
+    <div class="slide" id="slide-03">
+      <!-- SLIDE-03-CONTENT -->
+    </div>
+    <div class="slide" id="slide-04">
+      <!-- SLIDE-04-CONTENT -->
+    </div>
+    <div class="slide" id="slide-05">
+      <!-- SLIDE-05-CONTENT -->
+    </div>
+    <div class="slide" id="slide-06">
+      <!-- SLIDE-06-CONTENT -->
+    </div>
+    <div class="slide" id="slide-07">
+      <!-- SLIDE-07-CONTENT -->
+    </div>
+    <div class="slide" id="slide-08">
+      <!-- SLIDE-08-CONTENT -->
+    </div>
+    <div class="slide" id="slide-09">
+      <!-- SLIDE-09-CONTENT -->
+    </div>
+  </div>
+  <div id="progress"></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script>
+    const TOTAL_SLIDES = 9;
+    let currentIndex = 0;
+    let currentTl = null;
+
+    const getSlides = () => document.querySelectorAll('.slide');
+    const getDots = () => document.querySelectorAll('.dot');
+
+    function updateProgress() {
+      getDots().forEach((d, i) => d.classList.toggle('is-active', i === currentIndex));
+    }
+
+    function goToSlide(targetIndex, direction) {
+      if (targetIndex < 0 || targetIndex >= TOTAL_SLIDES) return;
+      if (targetIndex === currentIndex) return;
+
+      if (currentTl) {
+        currentTl.kill();
+        currentTl = null;
+        const slides = getSlides();
+        slides.forEach((s, i) => {
+          if (i === currentIndex) { gsap.set(s, { xPercent:0, opacity:1 }); s.classList.add('is-active'); }
+          else { gsap.set(s, { xPercent:0, opacity:0 }); s.classList.remove('is-active'); }
+        });
+      }
+
+      const slides = getSlides();
+      const fromSlide = slides[currentIndex];
+      const toSlide = slides[targetIndex];
+      if (!fromSlide || !toSlide) return;
+
+      const dir = direction !== undefined ? direction : (targetIndex > currentIndex ? 1 : -1);
+      const toEls = toSlide.querySelectorAll('[data-a]');
+      if (toEls.length) gsap.set(toEls, { opacity:0 });
+
+      gsap.set(toSlide, { xPercent: dir * 100, opacity:1 });
+      toSlide.classList.add('is-active');
+
+      currentTl = gsap.timeline({
+        onComplete: () => {
+          fromSlide.classList.remove('is-active');
+          gsap.set(fromSlide, { xPercent: -dir * 100, opacity:0 });
+          currentIndex = targetIndex;
+          currentTl = null;
+          updateProgress();
+        }
+      });
+      currentTl.to(fromSlide, { xPercent:-dir*100, duration:0.5, ease:'power2.inOut' }, 0);
+      currentTl.to(toSlide,   { xPercent:0,          duration:0.5, ease:'power2.inOut' }, 0);
+      if (toEls.length) {
+        currentTl.to(toEls, { opacity:1, duration:0.4, stagger:0.1, ease:'power2.out', clearProps:'opacity' }, 0.15);
+      }
+      currentIndex = targetIndex;
+      updateProgress();
+    }
+
+    const goNext = () => goToSlide(currentIndex + 1, 1);
+    const goPrev = () => goToSlide(currentIndex - 1, -1);
+
+    document.addEventListener('keydown', e => {
+      if (['ArrowRight','ArrowDown',' '].includes(e.key)) { e.preventDefault(); goNext(); }
+      if (['ArrowLeft','ArrowUp'].includes(e.key)) { e.preventDefault(); goPrev(); }
+    });
+
+    document.querySelectorAll('.nav-key').forEach(btn => {
+      btn.addEventListener('click', e => {
+        e.stopPropagation();
+        if (btn.textContent.trim() === '←') goPrev(); else goNext();
+      });
+    });
+
+    let touchStartX = 0, touchStartY = 0;
+    document.addEventListener('touchstart', e => { touchStartX = e.changedTouches[0].clientX; touchStartY = e.changedTouches[0].clientY; }, { passive:true });
+    document.addEventListener('touchend', e => {
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      const dy = e.changedTouches[0].clientY - touchStartY;
+      if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 40) dx < 0 ? goNext() : goPrev();
+    }, { passive:true });
+
+    function buildProgress() {
+      const c = document.getElementById('progress');
+      c.innerHTML = '';
+      for (let i = 0; i < TOTAL_SLIDES; i++) {
+        const dot = document.createElement('div');
+        dot.className = 'dot' + (i === 0 ? ' is-active' : '');
+        dot.addEventListener('click', () => goToSlide(i));
+        c.appendChild(dot);
+      }
+    }
+
+    const BASE_W = 1440, BASE_H = 900;
+    function scalePresentation() {
+      const scale = Math.min(window.innerWidth / BASE_W, window.innerHeight / BASE_H);
+      const pres = document.getElementById('presentation');
+      pres.style.width = BASE_W + 'px';
+      pres.style.height = BASE_H + 'px';
+      pres.style.transform = `scale(${scale})`;
+      pres.style.transformOrigin = 'top left';
+      pres.style.left = ((window.innerWidth - BASE_W * scale) / 2) + 'px';
+      pres.style.top = ((window.innerHeight - BASE_H * scale) / 2) + 'px';
+    }
+    scalePresentation();
+    window.addEventListener('resize', scalePresentation);
+
+    function init() {
+      buildProgress();
+      const slides = getSlides();
+      slides.forEach((s, i) => {
+        if (i === 0) { s.classList.add('is-active'); gsap.set(s, { opacity:1, xPercent:0 }); }
+        else { gsap.set(s, { opacity:0, xPercent:100 }); }
+      });
+      updateProgress();
+      document.fonts.ready.then(() => {
+        const els = slides[0] ? slides[0].querySelectorAll('[data-a]') : [];
+        if (els.length) gsap.fromTo(els, { opacity:0 }, { opacity:1, duration:0.45, stagger:0.12, ease:'power2.out', clearProps:'opacity' });
+      });
+    }
+    init();
+  </script>
+</body>
+</html>
