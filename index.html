@@ -138,6 +138,23 @@
   .mockup-eyebrow { font-size:11px; font-weight:600; letter-spacing:3px; color:var(--accent); }
   .mockup-title { font-family:var(--font-title); font-size:30px; }
   .mockup-cta { margin-top:8px; background:var(--accent); color:#080808; border:none; border-radius:24px; padding:10px 22px; font-family:var(--font-body); font-weight:500; font-size:13px; cursor:default; }
+
+  /* === SLIDE 04: PIPELINE === */
+  .pipeline-cards { display:grid; grid-template-columns:1fr 1.4fr; gap:20px; flex:1; }
+  .pipe-card { border-radius:14px; padding:24px 26px; display:flex; flex-direction:column; }
+  .pipe-card-hot { border:1px solid rgba(255,126,255,.32); background:rgba(255,126,255,.06); }
+  .pipe-card-cold { border:1px solid var(--surface-border); background:var(--surface); }
+  .pipe-card-label { font-size:13px; font-weight:600; letter-spacing:1.5px; text-transform:uppercase; margin-bottom:16px; }
+  .pipe-card-hot .pipe-card-label { color:var(--accent); }
+  .pipe-card-cold .pipe-card-label { color:darkgrey; }
+  .mini-grid-hot { display:grid; grid-template-columns:1fr; gap:12px; flex:1; }
+  .mini-card-hot { border:1px solid rgba(255,126,255,.25); background:rgba(255,126,255,.05); border-radius:10px; padding:18px 22px; display:flex; align-items:center; justify-content:space-between; }
+  .mini-card-hot .name { font-family:var(--font-title); font-size:26px; }
+  .mini-card-hot .tag { font-size:11px; color:var(--accent); text-transform:uppercase; letter-spacing:1px; font-weight:600; }
+  .mini-grid-cold { display:grid; grid-template-columns:1fr 1fr; gap:12px; flex:1; }
+  .mini-card-cold { border:1px solid var(--surface-border); background:rgba(255,255,255,.02); border-radius:10px; padding:18px 22px; display:flex; align-items:center; justify-content:center; }
+  .mini-card-cold .name { font-family:var(--font-title); font-size:22px; color:#ddd; }
+  .mini-card-cold.span2 { grid-column:span 2; }
 </style>
 </head>
 <body>
@@ -226,7 +243,36 @@
       </div>
     </div>
     <div class="slide" id="slide-04">
-      <!-- SLIDE-04-CONTENT -->
+      <div class="content-top">
+        <div class="section-tag" data-a>Pipeline comercial</div>
+        <div class="slide-title" data-a>El pipeline llega <em>antes de lo previsto</em></div>
+      </div>
+      <div class="content-body">
+        <p class="slide-intro" data-a>Trabajamos ya con siete cuentas, mucho más temprano de lo que esperábamos. Es la mejor señal de que la propuesta conecta.</p>
+        <div class="pipeline-cards" data-a>
+          <div class="pipe-card pipe-card-hot">
+            <div class="pipe-card-label">Interés fuerte y temprano</div>
+            <div class="mini-grid-hot">
+              <div class="mini-card-hot"><span class="name">Motorland</span><span class="tag">Interés muy alto</span></div>
+              <div class="mini-card-hot"><span class="name">Judaica</span><span class="tag">Interés muy alto</span></div>
+            </div>
+          </div>
+          <div class="pipe-card pipe-card-cold">
+            <div class="pipe-card-label">En fase inicial</div>
+            <div class="mini-grid-cold">
+              <div class="mini-card-cold"><span class="name">Lacer</span></div>
+              <div class="mini-card-cold"><span class="name">Porcelanosa</span></div>
+              <div class="mini-card-cold"><span class="name">Consum</span></div>
+              <div class="mini-card-cold"><span class="name">Greenland</span></div>
+              <div class="mini-card-cold span2"><span class="name">On Time</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer" data-a>
+        <div class="slide-num">04 / 09</div>
+        <div class="nav-hint"><span class="nav-key">←</span><span class="nav-key">→</span></div>
+      </div>
     </div>
     <div class="slide" id="slide-05">
       <!-- SLIDE-05-CONTENT -->
