@@ -176,6 +176,15 @@
     font-size:30px; padding-left:6px;
   }
   .pulse-teaser-label { font-size:15px; color:var(--text); letter-spacing:.5px; }
+
+  /* === SLIDE 09: LO QUE VIENE === */
+  .checklist { display:flex; flex-direction:column; gap:14px; }
+  .checklist-item { display:flex; align-items:flex-start; gap:18px; background:var(--surface); border:1px solid var(--surface-border); border-radius:12px; padding:18px 22px; }
+  .check-icon { font-size:20px; color:var(--accent); flex-shrink:0; line-height:1.4; }
+  .checklist-title { font-size:18px; font-weight:500; color:var(--text); margin-bottom:4px; }
+  .checklist-body { font-size:15px; color:darkgrey; line-height:1.5; }
+  .closing-line { font-family:var(--font-title); font-size:clamp(26px,3.6vw,40px); line-height:1.25; color:var(--text); margin-top:8px; }
+  .closing-line em { font-style:italic; color:var(--accent); }
 </style>
 </head>
 <body>
@@ -369,7 +378,23 @@
       </div>
     </div>
     <div class="slide" id="slide-09">
-      <!-- SLIDE-09-CONTENT -->
+      <div class="content-top">
+        <div class="section-tag" data-a>Lo que viene</div>
+        <div class="slide-title" data-a>Septiembre: <em>todo converge</em></div>
+      </div>
+      <div class="content-body">
+        <div class="checklist" data-a>
+          <div class="checklist-item"><span class="check-icon">✓</span><div><div class="checklist-title">Web live</div><div class="checklist-body">El escaparate de innovación, en wam.global.</div></div></div>
+          <div class="checklist-item"><span class="check-icon">✓</span><div><div class="checklist-title">4 productos en producción</div><div class="checklist-body">Hub, recomendador, try-on y agente de ventas.</div></div></div>
+          <div class="checklist-item"><span class="check-icon">✓</span><div><div class="checklist-title">Accelerators listos</div><div class="checklist-body">Sira &amp; Diana, Enric, Enric v2 y Anna, paquetizados.</div></div></div>
+          <div class="checklist-item"><span class="check-icon">✓</span><div><div class="checklist-title">Impacto medido</div><div class="checklist-body">Observabilidad activa cuenta a cuenta.</div></div></div>
+        </div>
+        <div class="closing-line" data-a>Innovación ya no es una promesa. <em>Está rodando.</em></div>
+      </div>
+      <div class="slide-footer" data-a>
+        <div class="slide-num">09 / 09</div>
+        <div class="nav-hint"><span class="nav-key">←</span><span class="nav-key">→</span></div>
+      </div>
     </div>
   </div>
   <div id="progress"></div>
