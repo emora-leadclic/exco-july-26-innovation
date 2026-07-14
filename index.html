@@ -72,6 +72,7 @@
   .content-top { display:flex; flex-direction:column; gap:20px; }
   .content-body { flex:1; min-height:0; overflow:hidden; display:flex; flex-direction:column; justify-content:center; gap:24px; }
   .content-body-centered { align-items:center; text-align:center; }
+  .content-body-top { justify-content:flex-start; }
   .slide-intro { font-size:18px; color:darkgrey; line-height:1.6; max-width:760px; }
 
   /* === CARDS === */
@@ -383,7 +384,7 @@
         <div class="section-tag" data-a>Observabilidad</div>
         <div class="slide-title" data-a>Medimos el <em>impacto real</em> en el cliente</div>
       </div>
-      <div class="content-body">
+      <div class="content-body content-body-top">
         <p class="slide-intro" data-a>Estamos construyendo un módulo de observabilidad para ver cómo impactan nuestras soluciones en cada cliente.</p>
         <div class="dash-panel" data-a>
           <div class="dash-bar"><span class="dash-dot"></span><span class="dash-dot"></span><span class="dash-dot"></span><span class="dash-bar-label">Panel de observabilidad · vista previa</span></div>
@@ -414,7 +415,7 @@
         <div class="section-tag" data-a>La sorpresa final</div>
         <div class="slide-title" data-a>Pulse: competimos en la <em>liga internacional</em></div>
       </div>
-      <div class="content-body content-body-centered">
+      <div class="content-body content-body-centered content-body-top">
         <p class="slide-intro" data-a>Una app que hemos creado para el concurso internacional organizado por Slack. Lo vemos mejor en vídeo:</p>
         <a class="pulse-teaser" data-a href="https://www.youtube.com/watch?v=MKBM9_MWzcA" target="_blank" rel="noopener">
           <div class="pulse-play-btn">▶</div>
