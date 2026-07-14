@@ -116,6 +116,17 @@
   .cover-title { font-family:var(--font-title); font-size:clamp(40px,6.5vw,80px); font-weight:400; line-height:1.05; letter-spacing:-1px; }
   .cover-title em { font-style:italic; color:var(--accent); }
   .cover-sub { font-size:18px; color:#ccc; margin-top:20px; line-height:1.5; max-width:520px; }
+
+  /* === SLIDE 02: EL TITULAR === */
+  .stat-grid-2x2 { display:grid; grid-template-columns:1fr 1fr; grid-template-rows:1fr 1fr; gap:18px; flex:1; }
+  .stat-tile { background:var(--surface); border:1px solid var(--surface-border); border-radius:14px; padding:24px; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; transition:border-color .2s; }
+  .stat-tile:hover { border-color:rgba(255,126,255,.3); }
+  .stat-num { font-family:var(--font-title); font-size:clamp(48px,6vw,80px); color:var(--accent); line-height:1; }
+  .stat-label { font-size:19px; color:var(--text); margin-top:10px; font-weight:500; }
+  .stat-tag { font-size:14px; color:darkgrey; margin-top:4px; }
+  .surprise-banner-big { border:1px solid rgba(255,126,255,.3); background:rgba(255,126,255,.08); border-radius:14px; padding:20px 28px; font-size:18px; color:#f2f2f2; display:flex; align-items:center; justify-content:center; gap:16px; text-align:center; }
+  .surprise-banner-big .plus-icon { font-size:26px; color:var(--accent); flex-shrink:0; }
+  .surprise-banner-big b { color:var(--accent); }
 </style>
 </head>
 <body>
@@ -141,7 +152,24 @@
       </div>
     </div>
     <div class="slide" id="slide-02">
-      <!-- SLIDE-02-CONTENT -->
+      <div class="content-top">
+        <div class="section-tag" data-a>El titular</div>
+        <div class="slide-title" data-a>En marcha en <em>todos los frentes</em></div>
+      </div>
+      <div class="content-body">
+        <p class="slide-intro" data-a>En pocas semanas hemos pasado de montar el equipo a tener producto, pipeline y proyecto rodando en paralelo. Esto es lo que ya está en marcha:</p>
+        <div class="stat-grid-2x2" data-a>
+          <div class="stat-tile"><div class="stat-num">7</div><div class="stat-label">leads activos</div><div class="stat-tag">antes de lo previsto</div></div>
+          <div class="stat-tile"><div class="stat-num">4</div><div class="stat-label">productos en producción</div><div class="stat-tag">en septiembre</div></div>
+          <div class="stat-tile"><div class="stat-num">5</div><div class="stat-label">accelerators</div><div class="stat-tag">en industrialización</div></div>
+          <div class="stat-tile"><div class="stat-num">1</div><div class="stat-label">nueva web</div><div class="stat-tag">lanza en septiembre</div></div>
+        </div>
+        <div class="surprise-banner-big" data-a><span class="plus-icon">+</span><span>Y una sorpresa: <b>Pulse</b>, nuestra app en un concurso internacional de Slack.</span></div>
+      </div>
+      <div class="slide-footer" data-a>
+        <div class="slide-num">02 / 09</div>
+        <div class="nav-hint"><span class="nav-key">←</span><span class="nav-key">→</span></div>
+      </div>
     </div>
     <div class="slide" id="slide-03">
       <!-- SLIDE-03-CONTENT -->
